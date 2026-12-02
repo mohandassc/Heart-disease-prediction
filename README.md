@@ -24,6 +24,31 @@ The objective is to analyze patient data, preprocess the dataset, and build pred
 1. Logistic Regression
 2. Random Forest Classifier
 
+## 📈 Model Performance
+
+The models were evaluated using an 80:20 train-test split with random_state=42.
+
+| Model | Accuracy | ROC-AUC |
+|---|---:|---:|
+| Logistic Regression | 81% | — |
+| Random Forest | 83% | 0.8891 |
+| Tuned Random Forest | 83% | 0.8969 |
+
+### Hyperparameter Tuning
+
+GridSearchCV was used with 5-fold cross-validation and recall scoring to optimize the Random Forest model.
+
+Best Parameters:
+- n_estimators: 100
+- max_depth: None
+- min_samples_split: 5
+- min_samples_leaf: 2
+
+### Key Findings
+- Random Forest achieved better accuracy than Logistic Regression.
+- Hyperparameter tuning improved the ROC-AUC score.
+- The tuned model achieved 0.8969 ROC-AUC.   
+
 ## ⚙️ Project Workflow
 1. Data Collection
 2. Data Cleaning and Preprocessing
